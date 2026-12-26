@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Add a ride note</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Add a ride note</h1>
+  <p>What was the trail really like? For the project's owner: saving needs their GitHub account.</p>
+</header>
+<form id="form">
+  <label>Trail <input id="trail" type="text" list="trails" required autocomplete="off" placeholder="Polecat Loop"></label>
+  <datalist id="trails"></datalist>
+  <fieldset>
+    <legend>The surface</legend>
+    <label><input type="radio" name="rating" value="dry" required> Dry: loose, dusty or hard</label>
+    <label><input type="radio" name="rating" value="tacky"> Tacky: hero dirt, grippy, no ruts</label>
+    <label><input type="radio" name="rating" value="damp"> Damp: soft, leaves a light mark, doesn't stick</label>
+    <label><input type="radio" name="rating" value="muddy"> Muddy: sticks to tires or leaves ruts</label>
+    <label><input type="radio" name="rating" value="frozen"> Frozen hard</label>
+    <label><input type="radio" name="rating" value="snow"> Snow covered</label>
+  </fieldset>
+  <label>When (Boise time) <input id="at" type="datetime-local" required></label>
+  <div><button id="locate" type="button">Add where I am now</button> <button id="forget" type="button" hidden>Remove location</button> <span id="place-text" class="quiet" role="status">Optional, best while you're there.</span></div>
+  <label>Comment (optional) <input id="note" type="text" maxlength="300" autocomplete="off"></label>
+  <label><input id="saw" type="checkbox"> I had already seen the model's estimate for this trail</label>
+  <button type="submit">Continue on GitHub</button>
+  <p id="message" class="quiet" role="status">Opens a filled-in issue in the private repo. Nothing is saved until you submit it there.</p>
+</form>
+<script src="note.js"></script>
+</body>
+</html>
