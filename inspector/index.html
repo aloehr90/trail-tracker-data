@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trail model inspector</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Trail model inspector</h1>
+  <p>An experimental estimate of the ground, often wrong. It is <strong>not trail status</strong>:
+    check <a id="official-link" href="https://gisprod.adacounty.id.gov/apps/r2r/">Ridge to Rivers' map</a> before you go.</p>
+</header>
+<main>
+  <section id="map-side" aria-label="Map">
+    <div id="controls">
+      <label>Color by <select id="layer"></select></label>
+      <label>Find a trail <input id="search" list="trails" placeholder="Polecat Loop" autocomplete="off"></label>
+      <datalist id="trails"></datalist>
+      <button id="disagreements" type="button" hidden>Disagreements</button>
+    </div>
+    <div id="map"></div>
+    <div id="legend" aria-live="polite"></div>
+    <div id="timeline">
+      <button id="play" type="button">Play</button>
+      <button id="to-now" type="button">Now</button>
+      <input id="hour" type="range" min="0" step="1" aria-label="Hour shown">
+      <output id="hour-text" for="hour"></output>
+    </div>
+  </section>
+  <aside id="panel" aria-label="Details"><p class="quiet">Loading the model's output…</p></aside>
+</main>
+<div id="tip" role="status" hidden></div>
+<script src="leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
